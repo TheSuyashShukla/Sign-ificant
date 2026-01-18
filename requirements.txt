@@ -1,0 +1,10 @@
+opencv-python-headless
+cvzone
+mediapipe
+tensorflow-cpu
+streamlit
+streamlit-webrtc
+av
+pyttsx3
+numpy
+h5py

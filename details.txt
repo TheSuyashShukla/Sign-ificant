@@ -1,0 +1,44 @@
+CODEBASE OVERVIEW
+-----------------
+Project Name: Sign-ificant (Sign Language Detection)
+Core Technology: Python, OpenCV, cvzone (MediaPipe), TensorFlow/Keras.
+
+Directory Structure Analysis:
+- /dataCollection.ipynb: Script to capture hand gestures, process them (crop/resize), and save to dataset folders.
+- /test.ipynb: Real-time inference script using webcam. Detects hands, processes them, and uses a loaded model for prediction.
+- /Models: Contains the pre-trained Keras model (keras_model.h5) and labels (labels.txt).
+- /DATA: Appears to be a file (2 bytes), but code expects a directory. Code tries to save to 'DATA/C'.
+- /A, /B, /C: Dataset folders located at the root, likely containing images for respective classes.
+
+Current Functionality:
+1. Data Collection: Captures 300x300 images of hands on a white background. Handles aspect ratio maintenance.
+2. Detection: Uses compiled Keras model to classify hand gestures into 'A', 'B', or 'C'.
+3. Feedback: Displays the predicted letter and confidence on the video feed.
+
+IDENTIFIED ISSUES & OBSERVATIONS
+--------------------------------
+1. Directory Structure Mismatch: The scripts reference `DATA/` folder, but `A`, `B`, `C` folders are in the root. `DATA` exists as a file, which will cause path errors.
+2. Dependencies: Notebook outputs show `ModuleNotFoundError` for 'mediapipe' and 'pyparsing', indicating a broken or incomplete environment.
+3. Model Training: No training script exists in the codebase. The model (keras_model.h5) likely comes from Teachable Machine or an external process.
+4. Limited Scope: Currently only supports 3 static gestures (A, B, C).
+
+SUGGESTED FUNCTIONAL & UTILITY ADDITIONS
+----------------------------------------
+
+1. STRUCTURE & STABILITY (Priority: High)
+   - [ ] Normalize Directory Structure: Move A, B, C folders into a `dataset/` directory.
+   - [ ] Create `requirements.txt`: locking versions for opencv-python, cvzone, mediapipe, tensorflow, etc.
+   - [ ] Fix Dependencies: Ensure all imports are installed.
+
+2. FUNCTIONAL ENHANCEMENTS
+   - [ ] Integrated Training Script: Add a `train.py` or `train.ipynb` using TensorFlow/Keras. This allows users to train on their own data locally without relying on external websites like Teachable Machine.
+   - [ ] Dynamic Sentence Formation: Add logic to append detected characters to a string displayed on screen. Include a "Space" gesture or timeout to separate words.
+   - [ ] Text-to-Speech (TTS): Integrate `pyttsx3` or `gTTS` to vocalize the formed sentences, making it a true communication tool.
+   - [ ] Expanded Vocabulary: Add support for more alphabets and utility gestures (like "Delete", "Space").
+
+3. USER EXPERIENCE (GUI)
+   - [ ] Streamlit Web App: Convert the project into a browser-based app using Streamlit. This is more user-friendly than running raw Python scripts/notebooks.
+   - [ ] Learning Mode: A "Game" mode where the app asks the user to sign a letter and verifies if they got it right (Flashcard style).
+
+4. ADVANCED UTILITY
+   - [ ] MediaPipe Landmarking: Instead of just using CNN on raw images (which is lighting sensitive), train a classifier (RandomForest/LSTM) on MediaPipe Hand Landmarks (x, y, z coordinates). This is significantly more robust and lighter.
